@@ -12,6 +12,7 @@ Unreleased changes
 ### Documentation
 
 - Add a section on theming with Plotly templates to the getting started guide ({gh-pr}`389`)
+- Add a color bar example to the "Coloring options" section of the getting started guide `{gh-pr}`404
 
 ### Developer Experience
 

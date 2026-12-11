@@ -288,6 +288,43 @@ fig = ridgeplot(
 :file: ../_static/charts/lincoln_weather_red_blue.html
 ```
 
+### Adding a color bar
+
+Ridgeline traces are filled areas, so Plotly does not draw a color bar for them automatically. If you want one, you can add it yourself with an invisible helper trace that carries the same colorscale. Customise it using the standard Plotly [color bar options](https://plotly.com/python/colorscales/#hiding-or-customizing-the-plotly-express-color-bar) (title, tick labels, position, etc.).
+
+```python
+import plotly.graph_objects as go
+
+fig = ridgeplot(
+    # Same options as before
+    # ...
+    colorscale="Inferno",
+    # ...
+)
+
+# An invisible marker trace whose only purpose is to draw the color bar
+fig.add_trace(
+    go.Scatter(
+        x=[None],
+        y=[None],
+        mode="markers",
+        marker=dict(
+            colorscale="Inferno",
+            cmin=-40,
+            cmax=110,
+            showscale=True,
+            colorbar=dict(title="Temperature [F]"),
+        ),
+        showlegend=False,
+        hoverinfo="skip",
+    )
+)
+```
+
+```{raw} html
+:file: ../_static/charts/lincoln_weather_colorbar.html
+```
+
 ## Theming with Plotly templates
 
 Since `ridgeplot` is built on top of Plotly, you can also theme your ridgeline plots using [Plotly's figure templates](https://plotly.com/python/templates/). Simply pass the name of a registered template (or any other valid template representation) to the {py:paramref}`~ridgeplot.ridgeplot.template` parameter. For instance, taking the basic example from the top of this page and applying the `"plotly_dark"` template:

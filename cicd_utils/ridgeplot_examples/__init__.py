@@ -37,6 +37,12 @@ def load_lincoln_weather() -> go.Figure:
     return main()
 
 
+def load_lincoln_weather_colorbar() -> go.Figure:
+    from ._lincoln_weather_colorbar import main
+
+    return main()
+
+
 def load_lincoln_weather_red_blue() -> go.Figure:
     from ._lincoln_weather_red_blue import main
 
@@ -54,6 +60,7 @@ ALL_EXAMPLES: list[Example] = [
     Example("basic_dark", load_basic_dark),
     Example("basic_hist", load_basic_hist),
     Example("lincoln_weather", load_lincoln_weather),
+    Example("lincoln_weather_colorbar", load_lincoln_weather_colorbar),
     Example("lincoln_weather_red_blue", load_lincoln_weather_red_blue),
     Example("probly", load_probly),
 ]
